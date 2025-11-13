@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NovaTech — Products</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      .product-card {
+        transition: all 0.3s ease;
+        transform: translateY(0);
+      }
+      .product-card:hover {
+        transform: translateY(-8px) scale(1.03);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+      }
+      .fade-up {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.6s ease-out;
+      }
+      .fade-up.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+
+  <body
+    class="light-theme bg-slate-50 text-slate-900 min-h-screen flex flex-col"
+  >
+    <!-- Navbar -->
+    <nav
+      class="bg-white/80 backdrop-blur-md fixed w-full z-50 border-b border-slate-200"
+    >
+      <div
+        class="max-w-7xl mx-auto flex justify-between items-center px-6 py-3"
+      >
+        <div class="flex items-center gap-2">
+          <img src="assets/erasebg-transformed.png" class="w-12 h-12" alt="NovaTech Logo" />
+          <a href="index.html" class="text-2xl font-bold text-indigo-600"
+            >NovaTech</a
+          >
+        </div>
+        <div class="flex items-center gap-4">
+          <a href="index.html" class="hover:text-indigo-600">Home</a>
+          <a href="about.html" class="hover:text-indigo-600">About</a>
+          <a href="product.html" class="font-semibold text-indigo-600"
+            >Products</a
+          >
+          <a href="contact.html" class="hover:text-indigo-600">Contact</a>
+          <button
+            id="themeToggle"
+            class="theme-toggle border border-indigo-400 px-2 py-1 rounded-md"
+          >
+            <span id="themeIcon">🌙</span>
+            <span class="label">Dark</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main -->
+    <main class="flex-1 pt-24 max-w-7xl mx-auto px-6">
+      <section class="text-center mb-10 fade-up">
+        <h1 class="text-4xl font-bold text-indigo-600 mb-2">Our Products</h1>
+        <p class="text-slate-600">
+          Explore NovaTech’s premium software and hardware solutions.
+        </p>
+      </section>
+
+      <!-- Products Grid -->
+      <section
+        id="productsGrid"
+        class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 fade-up"
+      >
+        <!-- Filled dynamically -->
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer
+      class="bg-white/80 border-t border-slate-200 text-center py-6 mt-10"
+    >
+      <p class="text-slate-500">
+        © <span id="year"></span> NovaTech. All rights reserved.
+      </p>
+    </footer>
+
+    <!-- Product Script -->
+    <script type="module">
+      import { initThemeToggle } from "./utils/themeUtils.js";
+      document.addEventListener("DOMContentLoaded", () => {
+        initThemeToggle();
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        // Product data
+        const products = [
+          {
+            name: "NovaOS Pro",
+            desc: "Fast, secure, and modern desktop operating system.",
+            img: "assets/novaOS.jpegw=800",
+          },
+          {
+            name: "NovaCloud",
+            desc: "Cloud computing service for developers and teams.",
+            img: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800",
+          },
+          {
+            name: "NovaWatch",
+            desc: "Smart wearable for health tracking and productivity.",
+            img: "assets/novaWatch.jpegw=800",
+          },
+          {
+            name: "NovaAI",
+            desc: "AI-powered assistant for business and education.",
+            img: "assets/novaAi.jpgw=800",
+          },
+          {
+            name: "NovaTab",
+            desc: "High-performance tablet with immersive display.",
+            img: "assets/novaTab.jpgw=800",
+          },
+          {
+            name: "NovaPhone X",
+            desc: "Next-gen smartphone with dynamic camera system.",
+            img: "novaPhone.jpegw=800",
+          },
+          {
+            name: "NovaDrive",
+            desc: "Ultra-fast SSD storage with cloud backup integration.",
+            img: "assets/novaDrive.jpegw=800",
+          },
+          {
+            name: "NovaSound",
+            desc: "Premium wireless audio with surround experience.",
+            img: "https://cdn.mos.cms.futurecdn.net/HMCWShKerkfeNQmYYhE3p7.jpgw=800",
+          },
+        ];
+
+        // Generate product cards
+        const grid = document.getElementById("productsGrid");
+        products.forEach((p) => {
+          const card = document.createElement("div");
+          card.className =
+            "product-card bg-white rounded-xl shadow p-4 text-center hover:bg-indigo-50 transition";
+          card.innerHTML = `
+            <img src="${p.img}" alt="${p.name}" class="rounded-lg mb-3 h-40 w-full object-cover">
+            <h3 class="text-lg font-semibold text-indigo-700">${p.name}</h3>
+            <p class="text-slate-600 text-sm mt-1">${p.desc}</p>
+            <button class="mt-3 px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700">Buy Now</button>
+          `;
+          grid.appendChild(card);
+        });
+
+        // Fade-up animation
+        const fadeEls = document.querySelectorAll(".fade-up");
+        const reveal = () => {
+          fadeEls.forEach((el) => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight - 80) el.classList.add("show");
+          });
+        };
+        window.addEventListener("scroll", reveal);
+        reveal();
+      });
+    </script>
+  </body>
+</html>

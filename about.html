@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NovaTech — About</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="dark-theme min-h-screen flex flex-col">
+    <!-- NAVBAR -->
+    <nav class="navbar fixed w-full z-50">
+      <div
+        class="max-w-7xl mx-auto flex justify-between items-center px-6 py-3"
+      >
+        <div class="flex items-center gap-3">
+          <img src="assets/erasebg-transformed.png" class="w-12 h-12" />
+          <span class="font-bold text-xl">NovaTech</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="products.html" class="nav-link">Products</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+          <a href="signin.html" class="nav-link">Sign In</a>
+          <a href="signup.html" class="nav-link">Sign Up</a>
+
+          <button id="themeToggle" class="theme-toggle">
+            <span id="themeIcon">☀️</span><span class="label">Light</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- MAIN -->
+    <main class="container mx-auto px-6 pt-28 pb-16 space-y-10">
+      <header class="fade-up text-center">
+        <h1 class="text-4xl font-extrabold">About NovaTech</h1>
+        <p class="text-slate-400 max-w-2xl mx-auto">
+          We design scalable web products and provide dev & cloud services for
+          teams that ship fast.
+        </p>
+      </header>
+
+      <section class="fade-up card p-6">
+        <h2 class="text-2xl font-semibold mb-2">Our Mission</h2>
+        <p class="text-slate-300">
+          Deliver reliable, performant, and beautiful software that helps
+          businesses grow.
+        </p>
+      </section>
+
+      <section class="fade-up grid md:grid-cols-3 gap-6">
+        <div class="card p-6">
+          <h3 class="font-semibold mb-2">Design Systems</h3>
+          <p class="text-slate-300">Consistent UI components that scale.</p>
+        </div>
+        <div class="card p-6">
+          <h3 class="font-semibold mb-2">Cloud & DevOps</h3>
+          <p class="text-slate-300">CI/CD, infra-as-code and monitoring.</p>
+        </div>
+        <div class="card p-6">
+          <h3 class="font-semibold mb-2">Consulting</h3>
+          <p class="text-slate-300">
+            Architecture, performance and roadmap help.
+          </p>
+        </div>
+      </section>
+
+      <section class="fade-up card p-6">
+        <h2 class="text-2xl font-semibold mb-4">Meet the Team</h2>
+        <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
+          <div class="text-center">
+            <div class="w-24 h-24 bg-slate-200 rounded-full mx-auto mb-2"></div>
+            <div class="font-semibold">Ali Khan</div>
+            <div class="text-sm text-slate-400">Founder</div>
+          </div>
+          <div class="text-center">
+            <div class="w-24 h-24 bg-slate-200 rounded-full mx-auto mb-2"></div>
+            <div class="font-semibold">Sara Ahmed</div>
+            <div class="text-sm text-slate-400">Lead Dev</div>
+          </div>
+          <div class="text-center">
+            <div class="w-24 h-24 bg-slate-200 rounded-full mx-auto mb-2"></div>
+            <div class="font-semibold">Bilal Q</div>
+            <div class="text-sm text-slate-400">Designer</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="fade-up text-center">
+        <a href="contact.html" class="btn-primary">Contact Us for a Quote</a>
+      </section>
+
+      <footer class="pt-10 border-t text-center text-slate-400">
+        © <span id="year"></span> NovaTech
+      </footer>
+    </main>
+
+    <!-- SCRIPTS -->
+    <script type="module">
+      import { initThemeToggle } from "./utils/themeUtils.js";
+      document.addEventListener("DOMContentLoaded", () => {
+        initThemeToggle();
+
+        // reveal fade-up
+        const els = document.querySelectorAll(".fade-up");
+        if (els.length) {
+          const obs = new IntersectionObserver(
+            (entries, o) => {
+              entries.forEach((e) => {
+                if (e.isIntersecting) {
+                  e.target.classList.add("show");
+                  o.unobserve(e.target);
+                }
+              });
+            },
+            { threshold: 0.12 }
+          );
+          els.forEach((el) => obs.observe(el));
+        }
+
+        // active nav
+        const path = window.location.pathname.split("/").pop();
+        document.querySelectorAll(".nav-link").forEach((a) => {
+          const href = a.getAttribute("href");
+          if (href === path || (href === "index.html" && path === ""))
+            a.classList.add("text-indigo-600", "font-semibold");
+        });
+
+        document.getElementById("year").textContent = new Date().getFullYear();
+      });
+    </script>
+  </body>
+</html>

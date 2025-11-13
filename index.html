@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NovaTech — Home</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="dark-theme min-h-screen flex flex-col">
+  <!-- Navbar -->
+  <nav class="navbar fixed w-full z-50">
+    <div class="max-w-7xl mx-auto flex justify-between items-center px-6 py-3">
+      <div class="flex items-center gap-2">
+        <img src="assets/erasebg-transformed.png" class="w-12 h-12" />
+        <span class="font-bold text-xl">NovaTech</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="products.html" class="nav-link">Products</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+        <button id="themeToggle" class="theme-toggle"><span id="themeIcon">☀️</span><span class="label">Light</span></button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="pt-28 px-6 space-y-14 max-w-7xl mx-auto">
+    <!-- 1 Hero -->
+    <section class="fade-up text-center space-y-3">
+      <h1 class="text-5xl font-extrabold text-indigo-400">Innovate with NovaTech</h1>
+      <p class="text-slate-400 max-w-2xl mx-auto">Building modern digital products that empower teams and delight users.</p>
+      <a href="products.html" class="btn-primary inline-block mt-4">Explore Products</a>
+    </section>
+
+    <!-- 2 Services -->
+    <section class="fade-up">
+      <h2 class="text-2xl font-bold mb-4">Our Services</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="card"><img src="assets/images.jpeg" class="rounded mb-3"><h3 class="font-semibold">Web Development</h3><p>Responsive, fast, secure web apps.</p></div>
+        <div class="card"><img src="assets/cloud.jpeg" class="rounded mb-3"><h3 class="font-semibold">Cloud Integration</h3><p>Seamless cloud deployment and CI/CD.</p></div>
+        <div class="card"><img src="assets/design.png" class="rounded mb-3"><h3 class="font-semibold">Design Systems</h3><p>UI/UX that scales elegantly.</p></div>
+      </div>
+    </section>
+
+    <!-- 3 Stats -->
+    <section class="fade-up grid md:grid-cols-3 gap-6 text-center">
+      <div class="card"><div class="text-3xl font-bold">250+</div><p>Projects Delivered</p></div>
+      <div class="card"><div class="text-3xl font-bold">98%</div><p>Client Satisfaction</p></div>
+      <div class="card"><div class="text-3xl font-bold">15+</div><p>Years Experience</p></div>
+    </section>
+
+    <!-- 4 Testimonials -->
+    <section class="fade-up">
+      <h2 class="text-2xl font-bold mb-4">What Clients Say</h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        <blockquote class="card">"NovaTech helped us scale to 1M users flawlessly!"</blockquote>
+        <blockquote class="card">"Beautiful design and stellar performance."</blockquote>
+      </div>
+    </section>
+
+    <!-- 5 Featured Projects -->
+    <section class="fade-up">
+      <h2 class="text-2xl font-bold mb-4">Featured Projects</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="card"><img src="assets/dash.png" class="rounded mb-3"><h4 class="font-semibold">Analytics Dashboard</h4></div>
+        <div class="card"><img src="assets/E_commerice.jpg" class="rounded mb-3"><h4 class="font-semibold">E-commerce Suite</h4></div>
+        <div class="card"><img src="assets/Ai.jpeg" class="rounded mb-3"><h4 class="font-semibold">AI Chat Assistant</h4></div>
+      </div>
+    </section>
+
+    <!-- 6 CTA -->
+    <section class="fade-up text-center bg-indigo-600 text-white p-10 rounded-xl">
+      <h3 class="text-3xl font-bold mb-3">Ready to start your next project?</h3>
+      <a href="contact.html" class="btn-ghost bg-white text-indigo-700">Contact Us</a>
+    </section>
+
+    <!-- 7 Blog -->
+    <section class="fade-up">
+      <h2 class="text-2xl font-bold mb-4">Latest Posts</h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        <article class="card"><h4 class="font-semibold">Why design systems matter</h4><p>Standardizing UI for scalable growth.</p></article>
+        <article class="card"><h4 class="font-semibold">How to boost app performance</h4><p>Quick optimization wins for your front-end.</p></article>
+      </div>
+    </section>
+
+    <!-- 8 Newsletter -->
+    <section class="fade-up text-center bg-indigo-700 text-white p-10 rounded-xl">
+      <h3 class="text-2xl font-bold mb-2">Join our newsletter</h3>
+      <form onsubmit="event.preventDefault();alert('Subscribed!');" class="flex justify-center gap-2 mt-3">
+        <input type="email" placeholder="you@example.com" class="rounded px-3 py-2 text-black w-72">
+        <button class="btn-primary">Subscribe</button>
+      </form>
+    </section>
+
+    <!-- 9 Contact CTA -->
+    <section class="fade-up text-center">
+      <p class="text-slate-400">Need custom development?</p>
+      <a href="contact.html" class="btn-primary mt-3 inline-block">Get a Quote</a>
+    </section>
+
+    <!-- 10 Footer -->
+    <footer class="pt-10 border-t text-center text-slate-400">
+      © <span id="year"></span> NovaTech
+    </footer>
+  </main>
+
+  <script type="module">
+    import { initThemeToggle } from "./utils/themeUtils.js";
+    document.addEventListener("DOMContentLoaded", ()=>{
+      initThemeToggle();
+      document.getElementById("year").textContent=new Date().getFullYear();
+      const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');obs.unobserve(e.target);}})},{threshold:0.1});
+      document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+    });
+  </script>
+</body>
+</html>
